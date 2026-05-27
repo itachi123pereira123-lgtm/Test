@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PokéStorm Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#05010d;
+color:white;
+overflow-x:hidden;
+}
+
+/* FUNDO */
+
+body::before{
+content:'';
+position:fixed;
+width:100%;
+height:100%;
+background:
+linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.9)),
+url('https://images.alphacoders.com/118/1184143.jpg');
+
+background-size:cover;
+background-position:center;
+filter:blur(5px);
+z-index:-1;
+}
+
+/* NAVBAR */
+
+header{
+width:100%;
+padding:20px 25px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(10,0,25,.7);
+backdrop-filter:blur(10px);
+position:fixed;
+top:0;
+left:0;
+z-index:999;
+border-bottom:1px solid #ffffff11;
+}
+
+.logo{
+font-size:38px;
+font-weight:700;
+color:#b347ff;
+}
+
+nav{
+display:flex;
+gap:15px;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+padding:10px 18px;
+border-radius:12px;
+transition:.3s;
+}
+
+nav a:hover{
+background:#7d1fff;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:120px 20px 50px;
+}
+
+.online{
+padding:12px 28px;
+background:#6316d9;
+border-radius:999px;
+font-weight:600;
+margin-bottom:30px;
+box-shadow:0 0 20px #8f2fff77;
+}
+
+.hero h1{
+font-size:75px;
+line-height:1.1;
+margin-bottom:25px;
+max-width:900px;
+}
+
+.hero span{
+color:#bb4cff;
+}
+
+.hero p{
+font-size:22px;
+max-width:800px;
+color:#d8d8d8;
+margin-bottom:40px;
+}
+
+.buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.btn{
+padding:18px 35px;
+border-radius:18px;
+font-size:20px;
+font-weight:700;
+text-decoration:none;
+transition:.3s;
+}
+
+.btn-purple{
+background:linear-gradient(90deg,#7420ff,#cf34ff);
+color:white;
+box-shadow:0 0 25px #9d39ff66;
+}
+
+.btn-dark{
+background:#10081c;
+border:1px solid #7d1fff33;
+color:white;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+/* TITULOS */
+
+.section-title{
+font-size:60px;
+text-align:center;
+margin-bottom:15px;
+}
+
+.section-title span{
+color:#bb4cff;
+}
+
+.section-sub{
+text-align:center;
+color:#bdbdbd;
+margin-bottom:50px;
+font-size:18px;
+}
+
+/* BOTÕES CATEGORIAS */
+
+.buttons-category{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:50px;
+padding:0 20px;
+}
+
+.cat-btn{
+padding:15px 25px;
+border:none;
+border-radius:15px;
+background:linear-gradient(90deg,#7420ff,#cf34ff);
+color:white;
+font-size:18px;
+font-weight:700;
+cursor:pointer;
+transition:.3s;
+}
+
+.cat-btn:hover{
+transform:scale(1.05);
+}
+
+/* LOJA */
+
+.store{
+padding:100px 20px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.card{
+background:rgba(15,5,30,.95);
+border-radius:25px;
+overflow:hidden;
+border:1px solid #7d2fff33;
+transition:.3s;
+backdrop-filter:blur(10px);
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 30px #902eff55;
+}
+
+.card img{
+width:100%;
+height:250px;
+object-fit:cover;
+}
+
+.card-content{
+padding:20px;
+}
+
+.card h3{
+font-size:28px;
+margin-bottom:12px;
+}
+
+.price{
+font-size:32px;
+font-weight:700;
+color:#bb4cff;
+margin-bottom:15px;
+}
+
+.card p{
+color:#d0d0d0;
+line-height:1.8;
+margin-bottom:20px;
+}
+
+.buy{
+display:block;
+width:100%;
+padding:16px;
+border:none;
+border-radius:15px;
+background:linear-gradient(90deg,#7420ff,#cf34ff);
+color:white;
+font-size:18px;
+font-weight:700;
+cursor:pointer;
+transition:.3s;
+cursor:pointer;
+}
+
+.buy:hover{
+transform:scale(1.03);
+}
+
+/* FOOTER */
+
+footer{
+padding:40px 20px;
+text-align:center;
+color:#999;
+border-top:1px solid #ffffff11;
+margin-top:60px;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:700px){
+
+.hero h1{
+font-size:50px;
+}
+
+.section-title{
+font-size:40px;
+}
+
+.hero p{
+font-size:18px;
+}
+
+.logo{
+font-size:30px;
+}
+
+nav{
+display:none;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<header>
+
+<div class="logo">
+PokéStorm
+</div>
+
+<nav>
+<a href="#">Início</a>
+<a href="#loja">Loja</a>
+<a href="#">Discord</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="online">
+⚡ SERVIDOR ONLINE
+</div>
+
+<h1>
+A loja oficial da <span>PokéStorm</span>
+</h1>
+
+<p>
+Compre VIPs, itens Pokémon e vantagens exclusivas
+para melhorar sua experiência no servidor.
+</p>
+
+<div class="buttons">
+
+<a href="#loja" class="btn btn-purple">
+🛒 VER PRODUTOS
+</a>
+
+<a href="#" class="btn btn-dark">
+🎧 SUPORTE
+</a>
+
+</div>
+
+</section>
+
+<section class="store" id="loja">
+
+<h2 class="section-title">
+Produtos da <span>Loja</span>
+</h2>
+
+<p class="section-sub">
+Escolha sua categoria favorita.
+</p>
+
+<div class="buttons-category">
+
+<button onclick="mostrarCategoria('pacotes')" class="cat-btn">
+🎮 Pacotes
+</button>
+
+<button onclick="mostrarCategoria('itens')" class="cat-btn">
+🧪 Itens
+</button>
+
+<button onclick="mostrarCategoria('lendarios')" class="cat-btn">
+🐉 Lendários
+</button>
+
+<button onclick="mostrarCategoria('shiny')" class="cat-btn">
+✨ Shinys
+</button>
+
+</div>
+
+<!-- PACOTES -->
+
+<div class="categoria" id="pacotes">
+
+<div class="cards">
+
+<div class="card">
+
+<img src="1000044788.png">
+
+<div class="card-content">
+
+<h3>🥉 Treinador Iniciante</h3>
+
+<div class="price">
+R$10
+</div>
+
+<p>
+🎒 Kit inicial avançado<br>
+🟣 2 Master Balls<br>
+💊 Itens básicos<br>
+🐾 1 Pokémon raro
+</p>
+
+<button class="buy">
+Comprar
+</button>
+
+</div>
+</div>
+
+<div class="card">
+
+<img src="1000044788.png">
+
+<div class="card-content">
+
+<h3>🥈 Treinador PRO</h3>
+
+<div class="price">
+R$25
+</div>
+
+<p>
+🎒 Kit completo<br>
+🟣 5 Master Balls<br>
+💊 Itens + cura<br>
+🐾 2 Pokémon raros<br>
+✨ 1 Shiny aleatório
+</p>
+
+<button class="buy">
+Comprar
+</button>
+
+</div>
+</div>
+
+<div class="card">
+
+<img src="1000044788.png">
+
+<div class="card-content">
+
+<h3>🥇 Mestre Pokémon</h3>
+
+<div class="price">
+R$50
+</div>
+
+<p>
+🎒 Kit lendário<br>
+🟣 10 Master Balls<br>
+💊 Itens avançados<br>
+🐉 1 Pokémon lendário<br>
+✨ 2 Shinys
+</p>
+
+<button class="buy">
+Comprar
+</button>
+
+</div>
+</div>
+
+<div class="card">
+
+<img src="1000044788.png">
+
+<div class="card-content">
+
+<h3>👑 Pacote Supremo</h3>
+
+<div class="price">
+R$80
+</div>
+
+<p>
+🎒 Kit FULL OP<br>
+🟣 20 Master Balls<br>
+💊 Itens raros<br>
+🐉 2 Lendários<br>
+✨ 3 Shinys<br>
+👑 Tag exclusiva
+</p>
+
+<button class="buy">
+Comprar
+</button>
+
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ITENS -->
+
+<div class="categoria" id="itens" style="display:none;">
+
+<div class="cards">
+
+<div class="card">
+
+<img src="1000044788.png">
+
+<div class="card-content">
+
+<h3>🟣 Master Ball</h3>
+
+<div class="price">
+R$1
+</div>
+
+<button class="buy">
+Comprar
+</button>
+
+</div>
+</div>
+
+<div class="card">
+
+<img src="1000044788.png">
+
+<div class="card-content">
+
+<h3>🍬 Rare Candy</h3>
+
+<div class="price">
+R$5
+</div>
+
+<button class="buy">
+Comprar
+</button>
+
+</div>
+</div>
+
+<div class="card">
+
+<img src="1000044788.png">
+
+<div class="card-content">
+
+<h3>💊 Potion Kit</h3>
+
+<div class="price">
+R$3
+</div>
+
+<button class="buy">
+Comprar
+</button>
+
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- LENDÁRIOS -->
+
+<div class="categoria" id="lendarios" style="display:none;">
+
+<div class="cards">
+
+<div class="card">
+
+<img src="1000044788.png">
+
+<div class="card-content">
+
+<h3>🐉 Mewtwo</h3>
+
+<div class="price">
+R$10
+</div>
+
+<button class="buy">
+Comprar
+</button>
+
+</div>
+</div>
+
+<div class="card">
+
+<img src="1000044788.png">
+
+<div class="card-content">
+
+<h3>🐉 Lugia</h3>
+
+<div class="price">
+R$12
+</div>
+
+<button class="buy">
+Comprar
+</button>
+
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- SHINY -->
+
+<div class="categoria" id="shiny" style="display:none;">
+
+<div class="cards">
+
+<div class="card">
+
+<img src="1000044788.png">
+
+<div class="card-content">
+
+<h3>✨ Shiny Charizard</h3>
+
+<div class="price">
+R$15
+</div>
+
+<button class="buy">
+Comprar
+</button>
+
+</div>
+</div>
+
+<div class="card">
+
+<img src="1000044788.png">
+
+<div class="card-content">
+
+<h3>✨ Shiny Pikachu</h3>
+
+<div class="price">
+R$5
+</div>
+
+<button class="buy">
+Comprar
+</button>
+
+</div>
+</div>
+
+</div>
+</div>
+
+</section>
+
+<footer>
+PokéStorm © 2026 - Todos os direitos reservados.
+</footer>
+
+<script>
+
+function mostrarCategoria(id){
+
+const categorias = document.querySelectorAll('.categoria');
+
+categorias.forEach(cat => {
+cat.style.display = 'none';
+});
+
+document.getElementById(id).style.display = 'block';
+
+}
+
+</script>
+
+</body>
+</html>
